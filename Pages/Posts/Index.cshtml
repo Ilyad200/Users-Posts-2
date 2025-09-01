@@ -1,0 +1,51 @@
+﻿@page
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using ДЗ_15._По_вариантам.Model
+@model ДЗ_15._По_вариантам.Pages.Posts.IndexModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users-Posts</title>
+</head>
+<body>
+    <div class="nav">
+        <p><a asp-page="/Index">На главную</a></p>
+        <p><a asp-page="/Users/Index">К Пользователям</a></p>
+    </div>
+
+    <form asp-action="/Posts/Index" method="post">
+        <label for="description">Новый пост:</label>
+        <input type="text" id="description" name="description" minlength="1" required />
+
+        <label for="user">Id пользователя:</label>
+        <input type="number" id="user" name="userId" minlength="1" required />
+        <button>Добавить</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Текст</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Post post in Model.Posts)
+            {
+                <tr>
+                    <td>@post.Id</td>
+                    <td>@post.Description</td>
+                    <td>
+                        <a asp-page="/Posts/Details" asp-route-id="@post.Id">Детали</a>
+                        <a asp-page="/Posts/Delete" asp-route-id="@post.Id">Удалить</a>
+                        <a asp-page="/Posts/Edit" asp-route-id="@post.Id">Изменить</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</body>
+</html>

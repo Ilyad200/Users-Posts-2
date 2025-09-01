@@ -1,0 +1,29 @@
+﻿@page
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using ДЗ_15._По_вариантам.Model
+@model ДЗ_15._По_вариантам.Pages.Users.EditModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users-Posts</title>
+</head>
+<body>
+    <div>
+        <p><a asp-page="/Users/Index">Назад</a></p>
+    </div>
+
+    <form asp-action="/Users/Edit" method="post">
+        <label for="id">Id пользователя:</label>
+        <input type="number" id="id" name="id" readonly value="@Model.User!.Id" />
+        
+        <label for="name">Новое имя пользователя:</label>
+        <input type="text" id="name" name="name" minlength="1" required />
+
+        <button>Изменить</button>
+    </form>
+
+    @if (Model.Error == null){ <p>@Model.Error </p>}
+</body>
+</html>

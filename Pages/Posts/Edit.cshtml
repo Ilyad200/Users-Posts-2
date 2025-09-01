@@ -1,0 +1,39 @@
+﻿@page
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using ДЗ_15._По_вариантам.Model
+@model ДЗ_15._По_вариантам.Pages.Posts.EditModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users-Posts</title>
+</head>
+<body>
+    <div>
+        <p><a asp-page="/Posts/Index">Назад</a></p>
+    </div>
+
+    @if (Model.Post != null)
+    {
+        <form asp-action="/Posts/Edit" method="post">
+            <label for="id">Id поста:</label>
+            <input type="number" id="id" name="id" readonly value="@Model.Post!.Id" />
+
+            <label for="description">Новый текст поста:</label>
+            <input type="text" id="description" name="description" value="@Model.Post!.Description" />
+
+            <button>Изменить</button>
+        </form>
+    }
+    else
+    {
+        <p>Нет такого поста</p>
+    }
+
+    @* @if (!String.IsNullOrEmpty(Model.Error))  *@
+    @* { *@
+        <p>@Model.Error </p>
+    @* } *@
+</body>
+</html>

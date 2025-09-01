@@ -1,0 +1,34 @@
+﻿@page
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@using ДЗ_15._По_вариантам.Model
+@model ДЗ_15._По_вариантам.Pages.Users.DetailsModel
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Users-Posts</title>
+</head>
+<body>
+    <div>
+        <p><a asp-page="/Users/Index">Назад</a></p>
+    </div>
+
+    <p>Имя пользователя: @Model.Name</p>
+    <p>Посты пользователя:</p>
+    <ul>
+        @for (int i = 0; i < Model.Posts.Count; i++)
+        {
+            <li>
+                <p>@Model.Posts[i].Date</p>
+                <p>@Model.Posts[i].Description</p>
+            </li>
+        }
+    </ul>
+
+    @if (String.IsNullOrEmpty(Model.Error))
+    {
+        <p>@Model.Error </p>
+    }
+</body>
+</html>
